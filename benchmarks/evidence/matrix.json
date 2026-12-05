@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "utilization": 0.7,
+  "peak_rps": null,
+  "rates": [
+    8.0,
+    20.0,
+    35.0
+  ],
+  "repeats": 2,
+  "targets": [
+    {
+      "name": "cache-off",
+      "model": "fixture",
+      "stream_usage": true,
+      "ignore_eos": false,
+      "engine": "mock",
+      "gpus": null,
+      "parameters": {
+        "prefix_cache": false
+      }
+    },
+    {
+      "name": "cache-on",
+      "model": "fixture",
+      "stream_usage": true,
+      "ignore_eos": false,
+      "engine": "mock",
+      "gpus": null,
+      "parameters": {
+        "prefix_cache": true
+      }
+    }
+  ],
+  "capacity": [
+    {
+      "target": "cache-off",
+      "tested_capacity_rps": 8.0,
+      "first_failed_rate": 20.0,
+      "design_rps_per_replica": 5.6,
+      "normalized_rps_per_gpu": null,
+      "suggested_single_gpu_replicas": null
+    },
+    {
+      "target": "cache-on",
+      "tested_capacity_rps": 35.0,
+      "first_failed_rate": null,
+      "design_rps_per_replica": 24.5,
+      "normalized_rps_per_gpu": null,
+      "suggested_single_gpu_replicas": null
+    }
+  ],
+  "runs": [
+    {
+      "target": "cache-off",
+      "rate": 8.0,
+      "repeat": 1,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 8.0,
+      "goodput_rps": 7.991815602744188,
+      "good_fraction": 1.0,
+      "p99_ms": 157.76120871305466,
+      "workload_fingerprint": "38c47c6b52cee77963647a9c455f1e236fb555e96997c6840facbe536de0ec2b",
+      "report": "repeat-01/rate-000/cache-off/summary.json"
+    },
+    {
+      "target": "cache-on",
+      "rate": 8.0,
+      "repeat": 1,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 8.0,
+      "goodput_rps": 8.0,
+      "good_fraction": 1.0,
+      "p99_ms": 66.96216715499759,
+      "workload_fingerprint": "38c47c6b52cee77963647a9c455f1e236fb555e96997c6840facbe536de0ec2b",
+      "report": "repeat-01/rate-000/cache-on/summary.json"
+    },
+    {
+      "target": "cache-off",
+      "rate": 20.0,
+      "repeat": 1,
+      "passed": false,
+      "failures": [
+        "min_good_fraction",
+        "max_p99_ms"
+      ],
+      "offered_rps": 20.0,
+      "goodput_rps": 1.8355982687552508,
+      "good_fraction": 0.11666666666666667,
+      "p99_ms": 862.1220416389406,
+      "workload_fingerprint": "62c02360292ca40def977f71ceb191129f5edb94420e49ed4b15818598432241",
+      "report": "repeat-01/rate-001/cache-off/summary.json"
+    },
+    {
+      "target": "cache-on",
+      "rate": 20.0,
+      "repeat": 1,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 20.0,
+      "goodput_rps": 20.0,
+      "good_fraction": 1.0,
+      "p99_ms": 67.28450022637844,
+      "workload_fingerprint": "62c02360292ca40def977f71ceb191129f5edb94420e49ed4b15818598432241",
+      "report": "repeat-01/rate-001/cache-on/summary.json"
+    },
+    {
+      "target": "cache-off",
+      "rate": 35.0,
+      "repeat": 1,
+      "passed": false,
+      "failures": [
+        "min_good_fraction",
+        "max_p99_ms"
+      ],
+      "offered_rps": 35.0,
+      "goodput_rps": 0.623586727569365,
+      "good_fraction": 0.0380952380952381,
+      "p99_ms": 3377.440208569169,
+      "workload_fingerprint": "31ded5d14b829084b1d32c091e865c17e32e3a8aa50f941b4665b51ef75c0de5",
+      "report": "repeat-01/rate-002/cache-off/summary.json"
+    },
+    {
+      "target": "cache-on",
+      "rate": 35.0,
+      "repeat": 1,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 35.0,
+      "goodput_rps": 34.708586220509645,
+      "good_fraction": 1.0,
+      "p99_ms": 70.31279196962714,
+      "workload_fingerprint": "31ded5d14b829084b1d32c091e865c17e32e3a8aa50f941b4665b51ef75c0de5",
+      "report": "repeat-01/rate-002/cache-on/summary.json"
+    },
+    {
+      "target": "cache-on",
+      "rate": 8.0,
+      "repeat": 2,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 8.0,
+      "goodput_rps": 8.0,
+      "good_fraction": 1.0,
+      "p99_ms": 67.0564160682261,
+      "workload_fingerprint": "38c47c6b52cee77963647a9c455f1e236fb555e96997c6840facbe536de0ec2b",
+      "report": "repeat-02/rate-000/cache-on/summary.json"
+    },
+    {
+      "target": "cache-off",
+      "rate": 8.0,
+      "repeat": 2,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 8.0,
+      "goodput_rps": 7.993796702003496,
+      "good_fraction": 1.0,
+      "p99_ms": 145.41133306920528,
+      "workload_fingerprint": "38c47c6b52cee77963647a9c455f1e236fb555e96997c6840facbe536de0ec2b",
+      "report": "repeat-02/rate-000/cache-off/summary.json"
+    },
+    {
+      "target": "cache-on",
+      "rate": 20.0,
+      "repeat": 2,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 20.0,
+      "goodput_rps": 20.0,
+      "good_fraction": 1.0,
+      "p99_ms": 67.36833415925503,
+      "workload_fingerprint": "62c02360292ca40def977f71ceb191129f5edb94420e49ed4b15818598432241",
+      "report": "repeat-02/rate-001/cache-on/summary.json"
+    },
+    {
+      "target": "cache-off",
+      "rate": 20.0,
+      "repeat": 2,
+      "passed": false,
+      "failures": [
+        "min_good_fraction",
+        "max_p99_ms"
+      ],
+      "offered_rps": 20.0,
+      "goodput_rps": 1.837124058335771,
+      "good_fraction": 0.11666666666666667,
+      "p99_ms": 858.9801252819598,
+      "workload_fingerprint": "62c02360292ca40def977f71ceb191129f5edb94420e49ed4b15818598432241",
+      "report": "repeat-02/rate-001/cache-off/summary.json"
+    },
+    {
+      "target": "cache-on",
+      "rate": 35.0,
+      "repeat": 2,
+      "passed": true,
+      "failures": [],
+      "offered_rps": 35.0,
+      "goodput_rps": 34.693118641667915,
+      "good_fraction": 1.0,
+      "p99_ms": 85.69775009527802,
+      "workload_fingerprint": "31ded5d14b829084b1d32c091e865c17e32e3a8aa50f941b4665b51ef75c0de5",
+      "report": "repeat-02/rate-002/cache-on/summary.json"
+    },
+    {
+      "target": "cache-off",
+      "rate": 35.0,
+      "repeat": 2,
+      "passed": false,
+      "failures": [
+        "min_good_fraction",
+        "max_p99_ms"
+      ],
+      "offered_rps": 35.0,
+      "goodput_rps": 0.623036089714353,
+      "good_fraction": 0.0380952380952381,
+      "p99_ms": 3383.6605828255415,
+      "workload_fingerprint": "31ded5d14b829084b1d32c091e865c17e32e3a8aa50f941b4665b51ef75c0de5",
+      "report": "repeat-02/rate-002/cache-off/summary.json"
+    }
+  ]
+}

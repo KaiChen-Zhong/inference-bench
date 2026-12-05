@@ -1,0 +1,66 @@
+scenario = "gpu.toml"
+rates = [4, 8, 16, 24]
+repeats = 3
+peak_rps = 40
+utilization = 0.70
+cooldown_s = 3
+
+[[targets]]
+name = "vllm-baseline"
+base_url = "http://127.0.0.1:8000/v1"
+model = "bench-model"
+engine = "vllm"
+gpus = 1
+ignore_eos = true
+[targets.parameters]
+version = "0.11.2"
+max_num_batched_tokens = 2048
+max_num_seqs = 32
+gpu_memory_utilization = 0.85
+prefix_cache = false
+quantization = "none"
+
+[[targets]]
+name = "vllm-prefix"
+base_url = "http://127.0.0.1:8001/v1"
+model = "bench-model"
+engine = "vllm"
+gpus = 1
+ignore_eos = true
+[targets.parameters]
+version = "0.11.2"
+max_num_batched_tokens = 2048
+max_num_seqs = 32
+gpu_memory_utilization = 0.85
+prefix_cache = true
+quantization = "none"
+
+[[targets]]
+name = "vllm-batch"
+base_url = "http://127.0.0.1:8002/v1"
+model = "bench-model"
+engine = "vllm"
+gpus = 1
+ignore_eos = true
+[targets.parameters]
+version = "0.11.2"
+max_num_batched_tokens = 4096
+max_num_seqs = 64
+gpu_memory_utilization = 0.9
+prefix_cache = true
+quantization = "none"
+
+[[targets]]
+name = "vllm-awq"
+base_url = "http://127.0.0.1:8003/v1"
+model = "bench-model"
+engine = "vllm"
+gpus = 1
+ignore_eos = true
+[targets.parameters]
+version = "0.11.2"
+max_num_batched_tokens = 4096
+max_num_seqs = 64
+gpu_memory_utilization = 0.9
+prefix_cache = true
+quantization = "awq"

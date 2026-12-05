@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "target": {
+    "name": "cache-on",
+    "model": "fixture",
+    "stream_usage": true,
+    "ignore_eos": false,
+    "engine": "mock",
+    "gpus": null,
+    "parameters": {
+      "prefix_cache": true
+    }
+  },
+  "workload": {
+    "fingerprint": "38c47c6b52cee77963647a9c455f1e236fb555e96997c6840facbe536de0ec2b",
+    "source": "fixed",
+    "seed": 42,
+    "shared_prefix_fraction": 1.0,
+    "input_units": {
+      "n": 24,
+      "p50": 40,
+      "p95": 40,
+      "p99": 40
+    },
+    "max_output_tokens": {
+      "n": 24,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "history_turns": {
+      "n": 24,
+      "p50": 2,
+      "p95": 2,
+      "p99": 2
+    }
+  },
+  "load": {
+    "duration_s": 3.0,
+    "rate": 8.0,
+    "arrival": "fixed",
+    "max_inflight": 128,
+    "timeout_s": 4.0,
+    "warmup_s": 0,
+    "seed": 42,
+    "max_samples": 20000
+  },
+  "slo": {
+    "max_e2e_ms": 400.0,
+    "max_ttft_ms": 270.0,
+    "max_tpot_ms": null,
+    "min_good_fraction": 0.9,
+    "max_error_fraction": 0.05,
+    "max_p99_ms": null,
+    "max_dispatch_p99_ms": 25,
+    "min_samples": 8
+  },
+  "mode": "agent",
+  "stages": [
+    {
+      "name": "plan",
+      "kind": "llm",
+      "max_output_tokens": 4,
+      "delay_ms": null
+    },
+    {
+      "name": "inventory",
+      "kind": "tool",
+      "max_output_tokens": null,
+      "delay_ms": null
+    },
+    {
+      "name": "answer",
+      "kind": "llm",
+      "max_output_tokens": 7,
+      "delay_ms": null
+    }
+  ],
+  "arrival_start_epoch_s": 1796475842.084301,
+  "arrival_duration_s": 3.0,
+  "measurement_duration_s": 3.0044355830177665,
+  "warmup": {
+    "n": 0,
+    "failures": 0
+  },
+  "metrics": {
+    "n": 24,
+    "success": 24,
+    "good": 24,
+    "success_fraction": 1.0,
+    "good_fraction": 1.0,
+    "e2e_ms": {
+      "n": 24,
+      "p50": 147.45333371683955,
+      "p95": 149.64574994519353,
+      "p99": 149.82141694054008
+    },
+    "offered_rps": 8.0,
+    "completed_rps": 7.988189241153079,
+    "error_fraction": 0.0,
+    "errors": {},
+    "dispatch_ms": {
+      "n": 24,
+      "p50": 0.24958280846476555,
+      "p95": 0.590750016272068,
+      "p99": 0.6796251982450485
+    },
+    "ttft_ms": {
+      "n": 48,
+      "p50": 39.90691713988781,
+      "p95": 45.99170805886388,
+      "p99": 46.878499910235405
+    },
+    "tpot_ms": {
+      "n": 48,
+      "p50": 3.5296666901558638,
+      "p95": 3.6135694632927575,
+      "p99": 3.6332708162566028
+    },
+    "sse_itl_ms": {
+      "n": 216,
+      "p50": 3.459332976490259,
+      "p95": 3.954291343688965,
+      "p99": 4.455834161490202
+    },
+    "usage_stages": 48,
+    "prompt_tokens": {
+      "n": 48,
+      "p50": 168,
+      "p95": 178,
+      "p99": 178
+    },
+    "completion_tokens": {
+      "n": 48,
+      "p50": 4,
+      "p95": 7,
+      "p99": 7
+    },
+    "cache_usage_stages": 48,
+    "reported_cached_prompt_fraction": 0.772635814889336,
+    "successful_llm_stages": 48,
+    "usage_coverage": 1.0,
+    "reported_output_tokens": 264,
+    "reported_output_tokens_per_s": 87.87008165268387,
+    "goodput_rps": 7.988189241153079,
+    "good_usage_coverage": 1.0,
+    "goodput_output_tokens_per_s": 87.87008165268387,
+    "gate": {
+      "passed": true,
+      "failures": []
+    }
+  },
+  "agent": {
+    "n": 24,
+    "e2e_ms": {
+      "n": 24,
+      "p50": 147.45333371683955,
+      "p95": 149.64574994519353,
+      "p99": 149.82141694054008
+    },
+    "stages": {
+      "plan": {
+        "n": 24,
+        "p50": 50.75733317062259,
+        "p95": 52.639958914369345,
+        "p99": 53.17033315077424
+      },
+      "inventory": {
+        "n": 24,
+        "p50": 30.044791754335165,
+        "p95": 30.386334285140038,
+        "p99": 30.449291225522757
+      },
+      "answer": {
+        "n": 24,
+        "p50": 65.43141696602106,
+        "p95": 67.38612474873662,
+        "p99": 68.22258373722434
+      }
+    },
+    "p99_over_slowest_stage_p99": 2.1960677642701607,
+    "tail_n": 1,
+    "tail_stage_fractions": {
+      "plan": 0.34983844966555705,
+      "inventory": 0.20281702646824867,
+      "answer": 0.4453037706089031
+    },
+    "failed_stage_counts": {}
+  }
+}

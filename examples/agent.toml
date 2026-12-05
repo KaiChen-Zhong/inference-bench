@@ -1,0 +1,38 @@
+[target]
+name = "local-fixture"
+base_url = "http://127.0.0.1:8000/v1"
+model = "fixture"
+engine = "mock"
+
+[load]
+duration_s = 5
+rate = 6
+timeout_s = 4
+
+[workload]
+prefix_fraction = 0.8
+prefix_units = 128
+
+[[workload.buckets]]
+input_units = 32
+max_output_tokens = 8
+history_turns = 1
+
+[[stages]]
+name = "plan"
+kind = "llm"
+max_output_tokens = 6
+
+[[stages]]
+name = "inventory"
+kind = "tool"
+url = "http://127.0.0.1:8000/tool"
+
+[[stages]]
+name = "answer"
+kind = "llm"
+
+[slo]
+max_e2e_ms = 450
+max_ttft_ms = 300
+min_samples = 15

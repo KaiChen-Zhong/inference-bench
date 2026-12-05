@@ -1,0 +1,7 @@
+{"at_s":0,"session_id":"session-a","input_units":24,"max_output_tokens":6,"prefix_group":"group-1"}
+{"at_s":0.2,"session_id":"session-b","input_units":18,"max_output_tokens":5}
+{"at_s":0.2,"session_id":"session-c","input_units":44,"max_output_tokens":9,"prefix_group":"group-1"}
+{"at_s":0.75,"session_id":"session-b","input_units":32,"max_output_tokens":6,"history_turns":1}
+{"at_s":1.1,"session_id":"session-a","input_units":62,"max_output_tokens":8,"history_turns":2,"prefix_group":"group-1"}
+{"at_s":1.45,"session_id":"session-d","input_units":30,"max_output_tokens":6,"prefix_group":"group-2"}
+{"at_s":2.2,"session_id":"session-d","input_units":60,"max_output_tokens":12,"history_turns":3,"prefix_group":"group-2"}

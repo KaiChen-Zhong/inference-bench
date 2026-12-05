@@ -1,0 +1,15 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: inference-node-replica-failure
+  namespace: inference-bench
+spec:
+  action: pod-failure
+  mode: all
+  selector:
+    namespaces: [inference-bench]
+    labelSelectors:
+      app: inference-bench-vllm
+    nodeSelectors:
+      inference-bench/chaos-target: "true"
+  duration: 30s

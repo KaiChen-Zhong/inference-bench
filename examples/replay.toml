@@ -1,0 +1,20 @@
+[target]
+name = "local-fixture"
+base_url = "http://127.0.0.1:8000/v1"
+model = "fixture"
+engine = "mock"
+
+[load]
+duration_s = 2.5
+max_inflight = 24
+timeout_s = 3
+
+[workload]
+trace = "traffic.jsonl"
+trace_speed = 1
+prefix_units = 128
+
+[slo]
+max_e2e_ms = 400
+max_ttft_ms = 300
+min_samples = 6

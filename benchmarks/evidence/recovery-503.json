@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "fault": {
+    "source": "fixture-unavailable",
+    "start_epoch_s": 1796475847.0915358,
+    "end_epoch_s": 1796475849.0915358
+  },
+  "phases": {
+    "before": {
+      "n": 16,
+      "success": 16,
+      "good": 16,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 16,
+        "p50": 148.21695862337947,
+        "p95": 150.3239581361413,
+        "p99": 150.3239581361413
+      }
+    },
+    "fault": {
+      "n": 16,
+      "success": 0,
+      "good": 0,
+      "success_fraction": 0.0,
+      "good_fraction": 0.0,
+      "e2e_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    },
+    "after": {
+      "n": 40,
+      "success": 40,
+      "good": 40,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 40,
+        "p50": 131.3125416636467,
+        "p95": 149.94016662240028,
+        "p99": 150.5464999936521
+      }
+    }
+  },
+  "fault_degraded": true,
+  "baseline_met": true,
+  "window_s": 1,
+  "min_samples_per_window": 5,
+  "stable_windows": 2,
+  "recovered": {
+    "recovery_s": 0,
+    "confirmed_s": 2
+  },
+  "timeline": [
+    {
+      "index": 0,
+      "start_after_fault_s": 0,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 148.2418328523636,
+        "p95": 149.26558267325163,
+        "p99": 149.26558267325163
+      }
+    },
+    {
+      "index": 1,
+      "start_after_fault_s": 1,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 130.71154104545712,
+        "p95": 150.5464999936521,
+        "p99": 150.5464999936521
+      }
+    },
+    {
+      "index": 2,
+      "start_after_fault_s": 2,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 129.6471250243485,
+        "p95": 149.94016662240028,
+        "p99": 149.94016662240028
+      }
+    },
+    {
+      "index": 3,
+      "start_after_fault_s": 3,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 129.44812513887882,
+        "p95": 149.8244167305529,
+        "p99": 149.8244167305529
+      }
+    },
+    {
+      "index": 4,
+      "start_after_fault_s": 4,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 129.48395777493715,
+        "p95": 149.5532081462443,
+        "p99": 149.5532081462443
+      }
+    }
+  ]
+}

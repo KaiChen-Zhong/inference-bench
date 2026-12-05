@@ -1,0 +1,11 @@
+rules:
+  external:
+    - seriesQuery: 'vllm:num_requests_waiting{job="inference-vllm",namespace!=""}'
+      resources:
+        overrides:
+          namespace:
+            resource: namespace
+      name:
+        matches: '^vllm:num_requests_waiting$'
+        as: inference_waiting_requests
+      metricsQuery: 'sum(<<.Series>>{<<.LabelMatchers>>,job="inference-vllm"})'

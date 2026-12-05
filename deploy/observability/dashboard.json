@@ -1,0 +1,205 @@
+{
+  "title": "InferenceBench · Inference Engine",
+  "uid": "inference-bench",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "等待中的请求",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "inference-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "sum(vllm:num_requests_waiting)",
+          "legendFormat": "vLLM",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(fixture_waiting_requests)",
+          "legendFormat": "fixture",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "执行中的请求",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "inference-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "sum(vllm:num_requests_running)",
+          "legendFormat": "vLLM",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(fixture_running_requests)",
+          "legendFormat": "fixture",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "KV Cache 使用率",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "inference-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "vllm:kv_cache_usage_perc",
+          "legendFormat": "{{instance}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "前缀缓存命中率",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "inference-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(vllm:prefix_cache_hits_total[1m])) / (sum(rate(vllm:prefix_cache_queries_total[1m])) > 0)",
+          "legendFormat": "vLLM · tokens",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(fixture_prefix_hits_total[1m])) / (sum(rate(fixture_prefix_lookups_total[1m])) > 0)",
+          "legendFormat": "fixture · lookups",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "服务端 TTFT P99",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "inference-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, sum by (le)(rate(vllm:time_to_first_token_seconds_bucket[1m])))",
+          "legendFormat": "vLLM",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum by (le)(rate(fixture_ttft_seconds_bucket[1m])))",
+          "legendFormat": "fixture",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "生成速度",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "inference-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "tps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(vllm:generation_tokens_total[1m]))",
+          "legendFormat": "vLLM",
+          "refId": "A"
+        },
+        {
+          "expr": "sum(rate(fixture_generation_tokens_total[1m]))",
+          "legendFormat": "fixture",
+          "refId": "B"
+        }
+      ]
+    }
+  ]
+}

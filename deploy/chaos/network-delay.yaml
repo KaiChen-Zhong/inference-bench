@@ -1,0 +1,18 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: inference-delay
+  namespace: inference-bench
+spec:
+  action: delay
+  mode: one
+  selector:
+    namespaces: [inference-bench]
+    labelSelectors:
+      app: inference-bench-vllm
+  direction: to
+  delay:
+    latency: 200ms
+    jitter: 20ms
+    correlation: "0"
+  duration: 30s

@@ -1,0 +1,35 @@
+[target]
+name = "local-fixture"
+base_url = "http://127.0.0.1:8000/v1"
+model = "fixture"
+engine = "mock"
+
+[load]
+duration_s = 5
+rate = 8
+arrival = "fixed"
+warmup_s = 1
+max_inflight = 64
+
+[workload]
+prefix_fraction = 0.8
+prefix_units = 128
+prefix_groups = 3
+
+[[workload.buckets]]
+weight = 6
+input_units = 24
+max_output_tokens = 6
+
+[[workload.buckets]]
+weight = 4
+input_units = 48
+max_output_tokens = 8
+history_turns = 2
+
+[slo]
+max_e2e_ms = 300
+max_ttft_ms = 230
+max_tpot_ms = 35
+min_good_fraction = 0.95
+min_samples = 25

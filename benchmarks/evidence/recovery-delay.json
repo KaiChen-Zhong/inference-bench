@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "fault": {
+    "source": "fixture-delay",
+    "start_epoch_s": 1796476161.589344,
+    "end_epoch_s": 1796476163.589344
+  },
+  "phases": {
+    "before": {
+      "n": 16,
+      "success": 16,
+      "good": 16,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 16,
+        "p50": 148.61104218289256,
+        "p95": 150.71404166519642,
+        "p99": 150.71404166519642
+      }
+    },
+    "fault": {
+      "n": 16,
+      "success": 3,
+      "good": 0,
+      "success_fraction": 0.1875,
+      "good_fraction": 0.0,
+      "e2e_ms": {
+        "n": 3,
+        "p50": 1997.2955421544611,
+        "p95": 2875.131833832711,
+        "p99": 2875.131833832711
+      }
+    },
+    "after": {
+      "n": 64,
+      "success": 60,
+      "good": 32,
+      "success_fraction": 0.9375,
+      "good_fraction": 0.5,
+      "e2e_ms": {
+        "n": 60,
+        "p50": 255.1361247897148,
+        "p95": 2618.9844999462366,
+        "p99": 2892.9175841622055
+      }
+    }
+  },
+  "fault_degraded": true,
+  "baseline_met": true,
+  "window_s": 1,
+  "min_samples_per_window": 5,
+  "stable_windows": 2,
+  "recovered": {
+    "recovery_s": 4,
+    "confirmed_s": 6
+  },
+  "timeline": [
+    {
+      "index": 0,
+      "start_after_fault_s": 0,
+      "passed": false,
+      "n": 8,
+      "success": 4,
+      "good": 0,
+      "success_fraction": 0.5,
+      "good_fraction": 0.0,
+      "e2e_ms": {
+        "n": 4,
+        "p50": 2742.049334105104,
+        "p95": 2892.9175841622055,
+        "p99": 2892.9175841622055
+      }
+    },
+    {
+      "index": 1,
+      "start_after_fault_s": 1,
+      "passed": false,
+      "n": 8,
+      "success": 8,
+      "good": 0,
+      "success_fraction": 1.0,
+      "good_fraction": 0.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 2171.9402498565614,
+        "p95": 2554.592333268374,
+        "p99": 2554.592333268374
+      }
+    },
+    {
+      "index": 2,
+      "start_after_fault_s": 2,
+      "passed": false,
+      "n": 8,
+      "success": 8,
+      "good": 0,
+      "success_fraction": 1.0,
+      "good_fraction": 0.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 1437.1473342180252,
+        "p95": 1787.2273330576718,
+        "p99": 1787.2273330576718
+      }
+    },
+    {
+      "index": 3,
+      "start_after_fault_s": 3,
+      "passed": false,
+      "n": 8,
+      "success": 8,
+      "good": 0,
+      "success_fraction": 1.0,
+      "good_fraction": 0.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 766.2317496724427,
+        "p95": 1052.3355002515018,
+        "p99": 1052.3355002515018
+      }
+    },
+    {
+      "index": 4,
+      "start_after_fault_s": 4,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 150.85387509316206,
+        "p95": 380.93733321875334,
+        "p99": 380.93733321875334
+      }
+    },
+    {
+      "index": 5,
+      "start_after_fault_s": 5,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 130.24120777845383,
+        "p95": 148.91162468120456,
+        "p99": 148.91162468120456
+      }
+    },
+    {
+      "index": 6,
+      "start_after_fault_s": 6,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 130.96150010824203,
+        "p95": 150.13770898804069,
+        "p99": 150.13770898804069
+      }
+    },
+    {
+      "index": 7,
+      "start_after_fault_s": 7,
+      "passed": true,
+      "n": 8,
+      "success": 8,
+      "good": 8,
+      "success_fraction": 1.0,
+      "good_fraction": 1.0,
+      "e2e_ms": {
+        "n": 8,
+        "p50": 137.80383300036192,
+        "p95": 149.49066704139113,
+        "p99": 149.49066704139113
+      }
+    }
+  ]
+}

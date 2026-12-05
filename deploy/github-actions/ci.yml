@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --extra fixture
+      - run: uv run --no-sync ruff check
+      - run: uv run --no-sync ruff format --check
+      - run: uv run --no-sync pytest -q
+      - run: uv build
+      - if: matrix.python == '3.11'
+        run: uv run --no-sync inference-bench demo --smoke --out results/ci
+      - name: Upload smoke artifacts
+        if: always() && matrix.python == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: inference-smoke
+          path: results/ci
+          if-no-files-found: ignore
+
+  observability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.11"
+      - run: uv sync --locked
+      - run: docker compose -f deploy/observability/compose.yaml up -d --build
+      - name: Verify ingestion and dashboard provisioning
+        run: |
+          curl --retry 20 --retry-all-errors --retry-delay 2 -fsS http://localhost:8000/health
+          uv run --no-sync inference-bench run examples/inference.toml --gate --out results/compose
+          curl --retry 20 --retry-all-errors --retry-delay 2 -fsS http://localhost:9090/-/ready
+          for attempt in {1..20}; do
+            if curl -fsSG --data-urlencode 'query=fixture_generation_tokens_total' http://localhost:9090/api/v1/query |
+                jq -e '.data.result | any(.[].value[1]; tonumber > 0)'; then
+              break
+            fi
+            if [ "$attempt" = 20 ]; then exit 1; fi
+            sleep 2
+          done
+          curl --retry 20 --retry-all-errors --retry-delay 2 -fsS -u admin:admin             http://localhost:3000/api/dashboards/uid/inference-bench |
+            jq -e '.dashboard.panels | length == 6'
+      - if: failure()
+        run: docker compose -f deploy/observability/compose.yaml logs

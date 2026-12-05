@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "target": {
+    "name": "cache-on",
+    "model": "fixture",
+    "stream_usage": true,
+    "ignore_eos": false,
+    "engine": "mock",
+    "gpus": null,
+    "parameters": {
+      "prefix_cache": true
+    }
+  },
+  "workload": {
+    "fingerprint": "38c47c6b52cee77963647a9c455f1e236fb555e96997c6840facbe536de0ec2b",
+    "source": "fixed",
+    "seed": 42,
+    "shared_prefix_fraction": 1.0,
+    "input_units": {
+      "n": 24,
+      "p50": 40,
+      "p95": 40,
+      "p99": 40
+    },
+    "max_output_tokens": {
+      "n": 24,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "history_turns": {
+      "n": 24,
+      "p50": 2,
+      "p95": 2,
+      "p99": 2
+    }
+  },
+  "load": {
+    "duration_s": 3.0,
+    "rate": 8.0,
+    "arrival": "fixed",
+    "max_inflight": 128,
+    "timeout_s": 4.0,
+    "warmup_s": 0,
+    "seed": 42,
+    "max_samples": 20000
+  },
+  "slo": {
+    "max_e2e_ms": 240.0,
+    "max_ttft_ms": 210.0,
+    "max_tpot_ms": 25.0,
+    "min_good_fraction": 0.9,
+    "max_error_fraction": 0.05,
+    "max_p99_ms": 450.0,
+    "max_dispatch_p99_ms": 25,
+    "min_samples": 8
+  },
+  "mode": "inference",
+  "stages": [],
+  "arrival_start_epoch_s": 1796475794.426133,
+  "arrival_duration_s": 3.0,
+  "measurement_duration_s": 3.0,
+  "warmup": {
+    "n": 0,
+    "failures": 0
+  },
+  "metrics": {
+    "n": 24,
+    "success": 24,
+    "good": 24,
+    "success_fraction": 1.0,
+    "good_fraction": 1.0,
+    "e2e_ms": {
+      "n": 24,
+      "p50": 65.43612526729703,
+      "p95": 124.96408307924867,
+      "p99": 144.71699995920062
+    },
+    "offered_rps": 8.0,
+    "completed_rps": 8.0,
+    "error_fraction": 0.0,
+    "errors": {},
+    "dispatch_ms": {
+      "n": 24,
+      "p50": 1.1801249347627163,
+      "p95": 1.2799580581486225,
+      "p99": 1.3116667978465557
+    },
+    "ttft_ms": {
+      "n": 24,
+      "p50": 39.727000053972006,
+      "p95": 106.06320900842547,
+      "p99": 120.27270905673504
+    },
+    "tpot_ms": {
+      "n": 24,
+      "p50": 3.522934591663735,
+      "p95": 3.5480749793350697,
+      "p99": 3.5607166588306427
+    },
+    "sse_itl_ms": {
+      "n": 146,
+      "p50": 3.46612511202693,
+      "p95": 3.936166875064373,
+      "p99": 3.947208169847727
+    },
+    "usage_stages": 24,
+    "prompt_tokens": {
+      "n": 24,
+      "p50": 168,
+      "p95": 168,
+      "p99": 168
+    },
+    "completion_tokens": {
+      "n": 24,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "cache_usage_stages": 24,
+    "reported_cached_prompt_fraction": 0.7302904564315352,
+    "successful_llm_stages": 24,
+    "usage_coverage": 1.0,
+    "reported_output_tokens": 170,
+    "reported_output_tokens_per_s": 56.666666666666664,
+    "goodput_rps": 8.0,
+    "good_usage_coverage": 1.0,
+    "goodput_output_tokens_per_s": 56.666666666666664,
+    "gate": {
+      "passed": true,
+      "failures": []
+    }
+  }
+}

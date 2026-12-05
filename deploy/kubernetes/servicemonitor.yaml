@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: inference-vllm
+  namespace: inference-bench
+spec:
+  selector:
+    matchLabels:
+      app: inference-bench-vllm
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      relabelings:
+        - targetLabel: job
+          replacement: inference-vllm
